@@ -31,6 +31,8 @@ production client, shell and program handlers. They check:
 - Dropping the host after each native fixture acknowledges received data breaks the active
   HTTP stream or WebSocket before its deadline. The fixture then exits, its exit status reaches
   the caller, and the local listener closes. Native disconnect also ends the upstream stream.
+- An unset `listen` setting resolves to a single loopback address, and an explicitly configured
+  listener is used unchanged.
 
 All identities, profiles, service responses and native executable fixtures are temporary.
 Listeners use loopback or private Unix sockets. The tests do not install programs, start the
