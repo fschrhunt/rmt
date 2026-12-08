@@ -4,7 +4,7 @@
 class Rmt < Formula
   desc "Native program terminals connected to backends on another device"
   homepage "https://github.com/fschrhunt/rmt"
-  version "0.1.2"
+  version "0.2.1"
   license "MIT"
 
   livecheck do
@@ -14,23 +14,23 @@ class Rmt < Formula
 
   on_macos do
     on_arm do
-      url 'https://github.com/fschrhunt/rmt/releases/download/v0.1.2/rmt_v0.1.2_darwin_arm64.tar.gz'
-      sha256 'e359a011d13b3d546e86717e41655773d0c290a0196a52491187791423debb89'
+      url 'https://github.com/fschrhunt/rmt/releases/download/v0.2.1/rmt_v0.2.1_darwin_arm64.tar.gz'
+      sha256 '1020c573a35919136d46a9abfc65377e280be6cf2d0ef394f534c058c8593f92'
     end
     on_intel do
-      url 'https://github.com/fschrhunt/rmt/releases/download/v0.1.2/rmt_v0.1.2_darwin_amd64.tar.gz'
-      sha256 '518f0c244e6d520a4f2b5edf37d876e07de0817df595ab9a53efba30b9f6dc98'
+      url 'https://github.com/fschrhunt/rmt/releases/download/v0.2.1/rmt_v0.2.1_darwin_amd64.tar.gz'
+      sha256 'd5c9e8f7a444eeeb3489d136aec7f4cc1c131e288790f78dd06c52971cbfc75b'
     end
   end
 
   on_linux do
     on_arm do
-      url 'https://github.com/fschrhunt/rmt/releases/download/v0.1.2/rmt_v0.1.2_linux_arm64.tar.gz'
-      sha256 '97af165167b8c2acacfb76de8d1a2d924f9f3a394155f10c11b49faee15eefe3'
+      url 'https://github.com/fschrhunt/rmt/releases/download/v0.2.1/rmt_v0.2.1_linux_arm64.tar.gz'
+      sha256 'fc5249129203fd5b91e24e19d1fb32748f604530eda4fc1030375f8b6b8aac9e'
     end
     on_intel do
-      url 'https://github.com/fschrhunt/rmt/releases/download/v0.1.2/rmt_v0.1.2_linux_amd64.tar.gz'
-      sha256 '9e72e6f2135fa6d5dea5734b4747ff3c355726ccefb978e61f024b2ad5665e37'
+      url 'https://github.com/fschrhunt/rmt/releases/download/v0.2.1/rmt_v0.2.1_linux_amd64.tar.gz'
+      sha256 'cdccf66dd1b3b4737330c4d102f353e30c36c2d719ecb672abc918c66f41be16'
     end
   end
 
