@@ -3,6 +3,13 @@
 Written by each release, newest first; the same notes are on
 [GitHub Releases](https://github.com/fschrhunt/rmt/releases).
 
+## v0.2.1 - 2026-12-08
+
+- Listen on loopback by default. With no `listen` in `~/.rmt/settings.toml`, the host service
+  listened on every network interface (`0.0.0.0:47473`), reachable from other machines on the same
+  network; it now listens on `127.0.0.1:47473`. A `listen` you set is kept as written. Restart the
+  host service after upgrading: `rmt host disable && rmt host enable`.
+
 ## v0.1.2 - 2026-11-22
 
 - Give ordinary commands a remote terminal from the usual prompt. Keyboard input, resize,
