@@ -58,7 +58,7 @@ Homebrew trust their download source and do not verify GitHub attestations thems
 Settings live in `~/.rmt/settings.toml`. Create the file on each machine as needed. All fields are optional:
 
 ```toml
-listen = "0.0.0.0:47473"
+listen = "127.0.0.1:47473"
 programs = ["opencode", "codex"]
 shell = "/bin/zsh"
 
@@ -74,9 +74,13 @@ mini = "https://mini.example:47473"
 server = "https://192.168.1.10:47473"
 ```
 
-`listen` controls the host service's HTTPS listener and defaults to `0.0.0.0:47473`. Bind to a
-specific network interface if desired. `programs` selects programs; both built-in programs and
-locally registered extension programs are enabled by default.
+`listen` controls the host service's HTTPS listener and defaults to `127.0.0.1:47473`, which only
+this machine can reach. To connect from another device, bind the address that device can reach,
+such as `listen = "mini:47473"` for a host name, `listen = "100.101.102.103:47473"` for a
+Tailscale or VPN address, or `listen = "0.0.0.0:47473"` for every interface. Each of these exposes
+the listener to the networks that address reaches; pair only devices you trust. `programs`
+selects programs; both built-in programs and locally registered extension programs are enabled by
+default.
 `prompt.style` is `pure` (the default) or `inherit`.
 `shell` is an absolute path to a Bourne-compatible shell, defaulting to the host service's
 `$SHELL`, or `/bin/sh` when that is unset or Fish. You can still run `fish` in the remote
@@ -109,6 +113,11 @@ Install the binary somewhere permanent before enabling hosting. The service uses
 non-secret native configuration paths from when it was first enabled. Existing service files are
 not rewritten. Environment-only credentials are not copied into the service file; use the program's
 own host-side authentication or configure the service environment separately.
+
+The host service listens on `127.0.0.1:47473` unless `listen` names another address, so reaching it
+from another device needs both that address and a matching entry in the client's `hosts`. See
+[SECURITY.md](SECURITY.md) for the exposure each listener choice creates and restart the service
+after changing `listen`.
 
 The first `rmt <host>` connection pairs automatically when `ssh <host>` reaches the same machine:
 rmt runs `rmt --pair-code` there over SSH, receives a one-time code and the host's identity through

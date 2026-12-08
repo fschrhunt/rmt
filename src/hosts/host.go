@@ -22,15 +22,23 @@ import (
 	"github.com/fschrhunt/rmt/src/programs"
 )
 
+// listenAddress keeps an unset listener on loopback, so a default host is not
+// reachable from other machines. Reachable addresses, including wildcards, are
+// the user's explicit choice in settings.
+func listenAddress(cfg config.Config) string {
+	if cfg.Listen == "" {
+		return "127.0.0.1:47473"
+	}
+	return cfg.Listen
+}
+
 // Run starts the configured host and its native program backends.
 func Run(version string) error {
 	cfg, e := config.Load()
 	if e != nil {
 		return e
 	}
-	if cfg.Listen == "" {
-		cfg.Listen = "0.0.0.0:47473"
-	}
+	cfg.Listen = listenAddress(cfg)
 	root, err := config.Dir()
 	if err != nil {
 		return err
