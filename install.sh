@@ -8,7 +8,7 @@ LC_ALL=C
 export LC_ALL
 unset TAR_OPTIONS
 
-releases=${RMT_RELEASES:-https://github.com/fschrhunt/rmt/releases}
+releases=${RMT_RELEASES:-https://get.fschrhunt.com/rmt}
 releases=${releases%/}
 dir=${HOME:?HOME must be set}/.local/bin
 version=
@@ -34,7 +34,7 @@ usage: sh install.sh [--version vX.Y.Z] [--dir DIR]
   -h, --help     Show this help
 
 Requires curl, tar, mktemp, and sha256sum or shasum.
-RMT_RELEASES overrides https://github.com/fschrhunt/rmt/releases for mirrors/tests.
+RMT_RELEASES overrides https://get.fschrhunt.com/rmt for mirrors/tests.
 For private releases, use an accessible mirror or download assets separately with gh.
 The installer never runs rmt or stops/starts services.
 USAGE
