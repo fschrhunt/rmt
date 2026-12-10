@@ -197,6 +197,15 @@ jobs:
             dist/rmt_${{ github.ref_name }}_linux_amd64.tar.gz
             dist/rmt_${{ github.ref_name }}_linux_arm64.tar.gz
             dist/checksums.txt
+      # rmt.release lists the archives' SHA-256s, signed with the key in rmt.update,
+      # so update (github.com/arocomputer/update) can install and keep rmt current.
+      - name: Sign the release for update
+        uses: arocomputer/update@4954c389e1e51d651bcde2b33cbdf891e9330faa # v0.3.0
+        with:
+          key: ${{ secrets.UPDATE_KEY }}
+          name: rmt
+          version: ${{ github.ref_name }}
+          files: dist/rmt_${{ github.ref_name }}_*.tar.gz
       - name: Publish release with the changelog's notes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -206,7 +215,7 @@ jobs:
           test -s "$RUNNER_TEMP/release-notes.md"
           gh release create "$TAG" \
             "dist/rmt_${TAG}_darwin_amd64.tar.gz" "dist/rmt_${TAG}_darwin_arm64.tar.gz" \
-            "dist/rmt_${TAG}_linux_amd64.tar.gz" "dist/rmt_${TAG}_linux_arm64.tar.gz" dist/checksums.txt \
+            "dist/rmt_${TAG}_linux_amd64.tar.gz" "dist/rmt_${TAG}_linux_arm64.tar.gz" dist/checksums.txt rmt.release rmt.release.sig rmt.update \
             --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
 
   formula:

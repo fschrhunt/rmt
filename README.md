@@ -42,6 +42,12 @@ the repository is public:
 curl -fsSL https://get.fschrhunt.com/rmt/install.sh | sh
 ```
 
+To keep rmt current with [update](https://github.com/arocomputer/update), add its `.update` file:
+
+```sh
+curl -fsSL https://get.fschrhunt.com/rmt/rmt.update -o ~/.config/update/rmt.update
+```
+
 ```sh
 brew tap fschrhunt/rmt https://github.com/fschrhunt/rmt
 brew install fschrhunt/rmt/rmt
