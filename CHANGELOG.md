@@ -3,6 +3,14 @@
 Written by each release, newest first; the same notes are on
 [GitHub Releases](https://github.com/fschrhunt/rmt/releases).
 
+## v0.2.2 - 2026-12-10
+
+- Installer hands future updates to update (#35)
+- Sign releases for update (#34)
+- Install from get.fschrhunt.com (#33)
+- Releases are signed for [update](https://github.com/arocomputer/update) and served from
+  get.fschrhunt.com/rmt. When update is installed, install.sh sets it up to keep rmt current.
+
 ## v0.2.1 - 2026-12-08
 
 - Listen on loopback by default. With no `listen` in `~/.rmt/settings.toml`, the host service
