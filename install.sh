@@ -160,6 +160,20 @@ check_target
 mv -f "$pending" "$target" || fail 'could not replace rmt'
 pending=
 printf 'Installed %s\n' "$target"
+
+# Hand future updates to update (github.com/arocomputer/update) when it's
+# installed: this release's rmt.update goes in update's folder, pointed at this
+# install. An existing file is the owner's and stays as it is.
+if command -v update >/dev/null 2>&1; then
+    if [ "$(id -u)" = 0 ]; then policies=/etc/update; else policies=${XDG_CONFIG_HOME:-$HOME/.config}/update; fi
+    if [ ! -e "$policies/rmt.update" ] && fetch "$releases/download/$version/rmt.update" "$work/rmt.update" 2>/dev/null; then
+        mkdir -p "$policies"
+        { cat "$work/rmt.update"; printf 'path %s/rmt\n' "$(cd "$dir" && pwd)"; } > "$policies/rmt.update"
+        chmod 644 "$policies/rmt.update"
+        printf 'update keeps rmt current: %s\n' "$policies/rmt.update"
+    fi
+fi
+
 case :$PATH: in
     *":$dir:"*) ;;
     *) printf 'Add %s to your PATH to use rmt.\n' "$dir" ;;
