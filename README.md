@@ -39,7 +39,7 @@ release and its Homebrew formula are published, these installation routes are av
 the repository is public:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/rmt/main/install.sh | sh
+curl -fsSL https://get.fschrhunt.com/rmt/install.sh | sh
 ```
 
 ```sh
