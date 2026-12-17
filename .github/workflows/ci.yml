@@ -47,7 +47,6 @@ jobs:
           done > "$RUNNER_TEMP/checksums.txt"
           .github/release/formula.sh v0.0.0 "$RUNNER_TEMP/checksums.txt" > "$RUNNER_TEMP/rmt.rb"
           ruby -c "$RUNNER_TEMP/rmt.rb"
-          if [ -f rmt.rb ]; then ruby -c rmt.rb; fi
       - run: ./x check
       - name: Audit reachable vulnerabilities
         if: runner.os == 'Linux'

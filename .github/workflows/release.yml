@@ -51,6 +51,7 @@ jobs:
       - if: inputs.dry_run
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
+          cache: false
           go-version: '1.27.x'
           check-latest: true
       - name: Validate the checked commit
@@ -155,6 +156,7 @@ jobs:
           }
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
+          cache: false
           go-version: '1.27.x'
           check-latest: true
       - name: Install ShellCheck if needed
@@ -181,6 +183,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
+          cache: false
           go-version: '1.27.x'
           check-latest: true
       - name: Build and verify archives and checksums
@@ -234,38 +237,27 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Propose the Homebrew formula
+      - name: Write the formula for the release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          [ -n "$RELEASE_TOKEN" ] || { echo 'Set RELEASE_TOKEN in repository Actions secrets.' >&2; exit 1; }
           git merge-base --is-ancestor "$GITHUB_SHA^" origin/main
-          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
-          [ "$TAG" = "$latest" ] || { echo 'A newer release exists; skipping the formula.'; exit 0; }
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern checksums.txt --output "$RUNNER_TEMP/checksums.txt"
           gh attestation verify "$RUNNER_TEMP/checksums.txt" --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
             --source-ref "refs/tags/$TAG" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
-          .github/release/formula.sh "$TAG" "$RUNNER_TEMP/checksums.txt" > rmt.rb
-          ruby -c rmt.rb
-          git add -- rmt.rb
-          git diff --cached --quiet && exit 0
-          branch="release/formula-$TAG"
-          ref="refs/heads/$branch"
-          remote=$(git -c credential.helper= -c 'credential.helper=!gh auth git-credential' ls-remote --heads origin "$ref")
-          [ -z "$remote" ] || { echo "Branch $branch already exists; inspect it before retrying." >&2; exit 1; }
-          git switch -c "$branch"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -c core.hooksPath=/dev/null commit -m "release: update Homebrew formula for $TAG"
-          GH_TOKEN="$RELEASE_TOKEN" git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
-            push --force-with-lease="$ref:" origin "HEAD:$ref"
-          GH_TOKEN="$RELEASE_TOKEN" gh pr create --base main --head "$branch" \
-            --title "release: update Homebrew formula for $TAG" \
-            --body "Update the Homebrew formula using the attested release checksums. Review and merge after CI passes."
+          .github/release/formula.sh "$TAG" "$RUNNER_TEMP/checksums.txt" > "$RUNNER_TEMP/rmt.rb"
+      # Commits it to Formula/rmt.rb in fschrhunt/homebrew-tap while this is the latest
+      # stable release, so `brew upgrade` brings it.
+      - uses: arocomputer/actions/release/formula@602b09a319731ddc01ffd7ee0a4b16922ccd44c0 # main
+        with:
+          tag: ${{ github.ref_name }}
+          formula: ${{ runner.temp }}/rmt.rb
+          tap: fschrhunt/homebrew-tap
+          name: rmt
+          token: ${{ secrets.RELEASE_TOKEN }}
 
   install:
     needs: release
