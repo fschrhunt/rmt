@@ -54,13 +54,14 @@ CI and releases use `.github/release/package.sh`; from the repository root, run
 four archives without publishing. Release preparation and formula helpers also
 live in `.github/release/`; `./x shell` includes those scripts in ShellCheck.
 The release workflow attests the four archives and `checksums.txt` using GitHub provenance.
-The tag and formula jobs use the repository's `RELEASE_TOKEN` Actions secret to push the tag
-and changelog branch and open PRs, including one containing `rmt.rb`; review and merge that PR after CI passes. The token needs access to this repository
-with Contents and Pull requests read/write. Keep it in GitHub Actions secrets, never in the
-repository. The formula job skips older releases and refuses to overwrite an existing release
-branch; if a retry reports an existing branch, inspect that branch and PR before changing it.
-Before generating the formula, it verifies the downloaded manifest's provenance against the
-release workflow, tag, and commit. Review the formula's URLs and hashes before merging.
+The tag job uses the repository's `RELEASE_TOKEN` Actions secret to push the tag and changelog
+branch and open its PR; the formula job uses it to commit the formula to `Formula/rmt.rb` in
+[fschrhunt/homebrew-tap](https://github.com/fschrhunt/homebrew-tap). The token needs access to
+this repository with Contents and Pull requests read/write, and to fschrhunt/homebrew-tap with
+Contents read/write. Keep it in GitHub Actions secrets, never in the repository. Before writing
+the formula, the formula job verifies the downloaded manifest's provenance against the release
+workflow, tag, and commit; it leaves the tap alone for a pre-release or an older tag. The tap
+installs, tests and audits every formula on each change.
 Rerun a failed workflow after resolving its cause; an existing release is never overwritten.
 Do not move published tags.
 

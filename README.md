@@ -49,12 +49,14 @@ curl -fsSL https://get.fschrhunt.com/rmt/rmt.update -o ~/.config/update/rmt.upda
 ```
 
 ```sh
-brew tap fschrhunt/rmt https://github.com/fschrhunt/rmt
-brew install fschrhunt/rmt/rmt
+brew install fschrhunt/tap/rmt
 ```
 
 The installer verifies the downloaded archive against `checksums.txt`; run it again to update. Homebrew
-installations are updated with `brew upgrade rmt`. Replacing the binary does not restart a
+installations are updated with `brew upgrade rmt`; the formula lives in
+[fschrhunt/homebrew-tap](https://github.com/fschrhunt/homebrew-tap). If you installed rmt from its own
+repository's tap before, `brew update` tells you it has moved: run `brew uninstall rmt`,
+`brew untap fschrhunt/rmt`, then `brew install fschrhunt/tap/rmt`. Replacing the binary does not restart a
 running host service. See [release instructions](CONTRIBUTING.md#releases) for private releases
 and optional GitHub provenance verification. Checksums detect corruption; the installer and
 Homebrew trust their download source and do not verify GitHub attestations themselves.
