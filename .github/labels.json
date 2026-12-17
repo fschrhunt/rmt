@@ -1,0 +1,28 @@
+{
+  "areas": {
+    "client": {
+      "description": "The client side: shell, programs and terminals",
+      "paths": ["src/client/**", "src/shell/**", "src/programs/**"]
+    },
+    "host": {
+      "description": "The host side and its services",
+      "paths": ["src/hosts/**", "src/services/**"]
+    },
+    "network": {
+      "description": "Connections between client and host",
+      "paths": ["src/network/**"]
+    },
+    "config": {
+      "description": "Settings and extensions",
+      "paths": ["src/config/**", "src/extensions/**"]
+    },
+    "cli": {
+      "description": "Commands and pairing",
+      "paths": ["src/cli/**"]
+    }
+  },
+  "platforms": ["macOS", "Linux"],
+  "paths": {
+    "security": ["src/network/**", "src/cli/pair*"]
+  }
+}

@@ -55,7 +55,6 @@ cat <<RUBY
 class Rmt < Formula
   desc "Native program terminals connected to backends on another device"
   homepage "https://github.com/fschrhunt/rmt"
-  version "${tag#v}"
   license "MIT"
 
   livecheck do
@@ -65,23 +64,23 @@ class Rmt < Formula
 
   on_macos do
     on_arm do
-      url '$(url darwin_arm64)'
-      sha256 '$darwin_arm64'
+      url "$(url darwin_arm64)"
+      sha256 "$darwin_arm64"
     end
     on_intel do
-      url '$(url darwin_amd64)'
-      sha256 '$darwin_amd64'
+      url "$(url darwin_amd64)"
+      sha256 "$darwin_amd64"
     end
   end
 
   on_linux do
     on_arm do
-      url '$(url linux_arm64)'
-      sha256 '$linux_arm64'
+      url "$(url linux_arm64)"
+      sha256 "$linux_arm64"
     end
     on_intel do
-      url '$(url linux_amd64)'
-      sha256 '$linux_amd64'
+      url "$(url linux_amd64)"
+      sha256 "$linux_amd64"
     end
   end
 
